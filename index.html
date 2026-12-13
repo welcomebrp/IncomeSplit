@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Income Split</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Income Split</h1>
+      <p class="subtitle">मासिक आम्दानीको सरल बाँडफाँट</p>
+    </header>
+
+    <section class="income-box" aria-label="मासिक आम्दानी">
+      <label for="incomeInput" class="input-label">मासिक आम्दानी</label>
+      <div class="input-wrapper">
+        <span class="currency">Rs.</span>
+        <input
+          type="number"
+          id="incomeInput"
+          inputmode="decimal"
+          min="0"
+          step="any"
+          placeholder="0"
+          autocomplete="off"
+          autofocus
+        />
+        <button type="button" id="clearBtn" class="clear-btn" aria-label="खाली गर्नुहोस्" hidden>×</button>
+      </div>
+    </section>
+
+    <section class="content-grid" aria-label="आम्दानी विवरण">
+      <div class="breakdown" id="breakdownList">
+        <div class="split-item" data-key="saving">
+          <div class="item-left">
+            <span class="dot dot-saving"></span>
+            <span class="item-name">सेभिङ</span>
+            <span class="item-percent">20%</span>
+          </div>
+          <span class="item-amount" id="amount-saving">Rs. 0</span>
+        </div>
+
+        <div class="split-item" data-key="investment">
+          <div class="item-left">
+            <span class="dot dot-investment"></span>
+            <span class="item-name">इन्भेस्टमेन्ट</span>
+            <span class="item-percent">40%</span>
+          </div>
+          <span class="item-amount" id="amount-investment">Rs. 0</span>
+        </div>
+
+        <div class="split-item" data-key="household">
+          <div class="item-left">
+            <span class="dot dot-household"></span>
+            <span class="item-name">घरायसी खर्च</span>
+            <span class="item-percent">20%</span>
+          </div>
+          <span class="item-amount" id="amount-household">Rs. 0</span>
+        </div>
+
+        <div class="split-item" data-key="remaining">
+          <div class="item-left">
+            <span class="dot dot-remaining"></span>
+            <span class="item-name">बाँकी</span>
+            <span class="item-percent">20%</span>
+          </div>
+          <span class="item-amount" id="amount-remaining">Rs. 0</span>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-wrap">
+          <svg id="pieChart" viewBox="0 0 220 220" role="img" aria-label="आम्दानी बाँडफाँट पाई चार्ट"></svg>
+          <div class="chart-tooltip" id="chartTooltip" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
