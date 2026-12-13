@@ -9,8 +9,17 @@
 <body>
   <main class="container">
     <header class="header">
-      <h1>Income Split</h1>
-      <p class="subtitle">मासिक आम्दानीको सरल बाँडफाँट</p>
+      <div>
+        <h1>Income Split</h1>
+        <p class="subtitle">मासिक आम्दानीको सरल बाँडफाँट</p>
+      </div>
+      <button type="button" id="openSettingsBtn" class="settings-btn" aria-label="सेटिङ्स">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>सेटिङ्स</span>
+      </button>
     </header>
 
     <section class="income-box" aria-label="मासिक आम्दानी">
@@ -32,43 +41,7 @@
     </section>
 
     <section class="content-grid" aria-label="आम्दानी विवरण">
-      <div class="breakdown" id="breakdownList">
-        <div class="split-item" data-key="saving">
-          <div class="item-left">
-            <span class="dot dot-saving"></span>
-            <span class="item-name">सेभिङ</span>
-            <span class="item-percent">20%</span>
-          </div>
-          <span class="item-amount" id="amount-saving">Rs. 0</span>
-        </div>
-
-        <div class="split-item" data-key="investment">
-          <div class="item-left">
-            <span class="dot dot-investment"></span>
-            <span class="item-name">इन्भेस्टमेन्ट</span>
-            <span class="item-percent">40%</span>
-          </div>
-          <span class="item-amount" id="amount-investment">Rs. 0</span>
-        </div>
-
-        <div class="split-item" data-key="household">
-          <div class="item-left">
-            <span class="dot dot-household"></span>
-            <span class="item-name">घरायसी खर्च</span>
-            <span class="item-percent">20%</span>
-          </div>
-          <span class="item-amount" id="amount-household">Rs. 0</span>
-        </div>
-
-        <div class="split-item" data-key="remaining">
-          <div class="item-left">
-            <span class="dot dot-remaining"></span>
-            <span class="item-name">बाँकी</span>
-            <span class="item-percent">20%</span>
-          </div>
-          <span class="item-amount" id="amount-remaining">Rs. 0</span>
-        </div>
-      </div>
+      <div class="breakdown" id="breakdownList"></div>
 
       <div class="chart-card">
         <div class="chart-wrap">
@@ -78,6 +51,33 @@
       </div>
     </section>
   </main>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h2 id="settingsTitle">सेटिङ्स</h2>
+        <button type="button" id="closeSettingsBtn" class="icon-close-btn" aria-label="बन्द गर्नुहोस्">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="settings-list" id="settingsList"></div>
+
+        <button type="button" id="addCategoryBtn" class="add-btn">
+          + नयाँ थप्नुहोस्
+        </button>
+
+        <div class="total-bar" id="totalStatus"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="resetDefaultBtn" class="text-btn">डिफल्ट</button>
+        <div class="footer-actions">
+          <button type="button" id="cancelSettingsBtn" class="secondary-btn">रद्द</button>
+          <button type="button" id="saveSettingsBtn" class="primary-btn">सेभ गर्नुहोस्</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
